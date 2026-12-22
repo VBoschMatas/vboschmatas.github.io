@@ -1,0 +1,179 @@
+/* Estil compartit de index.html i masterDS.html (basat en PAC3.html).
+   Cada pàgina tria la seva paleta amb la classe del <body>:
+   .tema-inici (vermell i grisos) o .tema-master (blaus i taronja).
+   light-dark(a, b): a = mode clar, b = mode fosc. */
+
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+.tema-inici {
+  --surface: light-dark(#ffffff, #111111);
+  --text: light-dark(#111111, #ffffff);
+  --text-soft: light-dark(#5c5c5c, #a8a8a8);
+  --line: light-dark(#dedede, #333333);
+  --hero: var(--surface);
+  --hero-text: var(--text);
+  --hero-soft: var(--text-soft);
+  --accent: light-dark(#c8102e, #f0465a);
+  --rule: #c8102e;
+  --tile: light-dark(#666666, #3d3d3d);
+  --tile-hover: #c8102e;
+}
+
+.tema-master {
+  --surface: light-dark(#ffffff, #191919);
+  --surface-2: light-dark(#eef5fd, #20262e);
+  --text: light-dark(#191919, #efefef);
+  --text-soft: light-dark(#5a5f66, #a6adb5);
+  --line: light-dark(#cce3fd, #2c3a4b);
+  --hero: light-dark(#0e3d7e, #0e2a4d);
+  --hero-text: #ffffff;
+  --hero-soft: #cce3fd;
+  --heading: light-dark(#0e3d7e, #b6d5f8);
+  --accent: light-dark(#1757ac, #6aabf1);
+  --blue: light-dark(#257de0, #338ced);
+  --rule: light-dark(#f47230, #e76624);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+main { flex: 1; }
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* Capçalera */
+.hero {
+  padding: 78px 0 34px;
+  background: var(--hero);
+  color: var(--hero-text);
+  border-top: 4px solid var(--rule);
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  margin: 0 0 .3em;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.dek {
+  margin: 0;
+  max-width: 44em;
+  font-size: clamp(17px, 2.2vw, 21px);
+  color: var(--hero-soft);
+}
+.back { display: inline-block; margin-bottom: 18px; font-size: 15px; color: var(--hero-soft); }
+.back:hover { color: var(--hero-text); }
+.hero :focus-visible { outline-color: var(--hero-text); }
+
+.theme-toggle {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--text-soft); }
+
+/* Inici: botons quadrats. Per afegir-ne un altre, copia un <a class="tile">. */
+.tiles { display: flex; flex-wrap: wrap; gap: 24px; padding: 48px 0 64px; }
+.tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(340px, 100%);
+  aspect-ratio: 1;
+  padding: 28px;
+  border-radius: 12px;
+  background: var(--tile);
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-decoration: none;
+}
+/* Capa vermella que creix d'esquerra a dreta */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tile-hover);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+}
+.tile:hover::before, .tile:focus-visible::before, .tile:active::before { transform: scaleX(1); }
+.tile svg { align-self: flex-end; width: 44px; height: 44px; transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
+.tile:hover svg, .tile:focus-visible svg { transform: translateX(6px); }
+
+/* Màster: assignatures i treballs */
+.subject { padding: 48px 0 64px; }
+h2 {
+  margin: 0 0 .8em;
+  color: var(--heading);
+  font-size: clamp(23px, 3.3vw, 33px);
+  line-height: 1.18;
+  letter-spacing: -.015em;
+  font-weight: 700;
+}
+.works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.work {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  height: 100%;
+  padding: 28px 24px 24px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+/* Barra superior: de blau a taronja, d'esquerra a dreta */
+.work::before, .work::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 5px; }
+.work::before { background: var(--blue); }
+.work::after {
+  background: var(--rule);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+}
+.work:hover::after, .work:focus-visible::after { transform: scaleX(1); }
+h3 { margin: 0 0 .3em; color: var(--accent); font-size: 24px; line-height: 1.25; font-weight: 700; }
+.work:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.work p { margin: 0; font-size: 16px; }
+
+footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--text-soft); font-size: 13.5px; }
+
+@media (max-width: 720px) { .works { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .tile::before, .tile svg, .work::after { transition: none; }
+}
