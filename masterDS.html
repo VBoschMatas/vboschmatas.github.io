@@ -7,6 +7,7 @@
 <meta name="description" content="Treballs del Màster Universitari de Ciència de Dades de la UOC.">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/theme.js"></script>
+<script src="assets/js/viewer.js" defer></script>
 </head>
 <body class="tema-master">
 <header class="hero">
@@ -19,6 +20,7 @@
 
 <button class="theme-toggle" id="themeBtn" type="button">Tema fosc</button>
 
+<!-- Cada projecte s'obre en un diàleg (assets/js/viewer.js). Per afegir-ne un, copia un <li>. -->
 <main class="wrap">
   <section class="subject">
     <h2>Visualització de dades</h2>
@@ -27,13 +29,44 @@
         <h3>PAC 2</h3>
         <p>Piràmide de R+D, dot matrix de superfície agrícola i espiral de turisme. Totes les visualitzacions estan fetes amb R i ggplot2 a partir de dades obertes d'Eurostat.</p>
       </a></li>
-      <li><a class="work" href="PAC3.html">
+      <li><a class="work" href="master/visualitzacio/PAC3.html">
         <h3>PAC 3</h3>
         <p>La reserva que no arriba. Analítica visual de les reserves d'hotel.</p>
       </a></li>
     </ul>
   </section>
+
+  <section class="subject">
+    <h2>Anàlisi de dades</h2>
+    <ul class="works">
+      <li><a class="work" href="master/analisi/Activitat1_Vicen%C3%A7-Bosch-Matas.html">
+        <h3>Activitat 1</h3>
+        <p>Preprocessament de les dades. Qualitat, valors extrems, correlacions i imputació en un conjunt de dades sobre diabetis.</p>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="subject">
+    <h2>Fonaments de la ciència de dades</h2>
+    <ul class="works">
+      <li><a class="work" href="master/fonaments/PAC2_Vicen%C3%A7_Bosch_Matas.html">
+        <h3>PAC 2</h3>
+        <p>Meta-ciència com a filtre de la veritat. Privacitat, qualitat i governança de les dades en el cas de Springer Nature.</p>
+      </a></li>
+    </ul>
+  </section>
 </main>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer-bar">
+    <h2 id="viewerTitle"></h2>
+    <a class="viewer-full" id="viewerFull" href="./">Pàgina completa</a>
+    <button class="viewer-close" id="viewerClose" type="button" aria-label="Tanca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="viewer-body" id="viewerBody"><p>Carregant…</p></div>
+</dialog>
 
 <footer>
   <div class="wrap">Vicenç Bosch Matas</div>

@@ -136,7 +136,8 @@ h1 {
 .tile:hover svg, .tile:focus-visible svg { transform: translateX(6px); }
 
 /* Màster: assignatures i treballs */
-.subject { padding: 48px 0 64px; }
+.subject { padding-top: 48px; }
+.subject:last-child { padding-bottom: 64px; }
 h2 {
   margin: 0 0 .8em;
   color: var(--heading);
@@ -171,9 +172,73 @@ h3 { margin: 0 0 .3em; color: var(--accent); font-size: 24px; line-height: 1.25;
 .work:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .work p { margin: 0; font-size: 16px; }
 
+/* Diàleg que mostra un projecte dins d'un iframe */
+html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.viewer {
+  width: min(1240px, 100vw - 48px);
+  max-width: none;
+  height: calc(100dvh - 48px);
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-top: 4px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: rgb(5 15 30 / .7); }
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 22px;
+  background: var(--hero);
+  color: var(--hero-text);
+}
+.viewer-bar h2 { flex: 1; min-width: 0; margin: 0; color: inherit; font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+.viewer-bar :focus-visible { outline-color: var(--hero-text); outline-offset: 2px; }
+.viewer-full {
+  flex: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--rule);
+  color: #191919;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.viewer-full:hover { background: #ff935c; }
+.viewer-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.viewer-close:hover { background: rgb(255 255 255 / .16); }
+.viewer-close svg { width: 24px; height: 24px; }
+.viewer-body { position: relative; flex: 1; min-height: 0; }
+.viewer-body p { margin: 0; padding: 40px; text-align: center; color: var(--text-soft); }
+.viewer-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #ffffff; visibility: hidden; }
+.viewer-body iframe.ready { visibility: visible; }
+
 footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--text-soft); font-size: 13.5px; }
 
-@media (max-width: 720px) { .works { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .works { grid-template-columns: 1fr; }
+  .viewer { width: 100vw; height: 100dvh; border-radius: 0; }
+  .viewer-bar { padding-left: 16px; gap: 8px; }
+  .viewer-bar h2 { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tile::before, .tile svg, .work::after { transition: none; }
 }
